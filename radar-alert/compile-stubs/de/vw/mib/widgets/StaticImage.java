@@ -1,0 +1,2 @@
+package de.vw.mib.widgets;
+public class StaticImage extends AbstractWidget { public StaticImage(){} public int x,y,w,h; public de.vw.mib.widgets.ui.WidgetUI ui; public int get_x(){return x;} public int get_width(){return w;} public int get_height(){return h;} public void set_width(int i){w=i;} public void set_height(int i){h=i;} public void setUI(de.vw.mib.widgets.ui.WidgetUI u){ui=u;} public void repaint(){} }

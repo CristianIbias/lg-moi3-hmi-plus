@@ -1,0 +1,134 @@
+﻿RADARES PARA HMI+ 1.3  -  versión 1.8
+Solo para SEAT/CUPRA con LG MOI3, HMI H42.325.153, firmware 1988 o 1989.
+Probado en un SEAT con firmware 1989. Lo usas bajo tu responsabilidad.
+
+============================================================
+1. PREPARAR EL USB (en el ordenador)
+============================================================
+1. Usa un USB en FAT32 con el paquete completo de HMI+ 1.3 en la raíz.
+2. Copia  radar-alert.jar  en HMI+/modules.
+   No reemplaces la carpeta HMI+ entera.
+3. Abre HMI+/action.txt: debe poner  install
+
+============================================================
+2. INSTALAR (en el coche)
+============================================================
+Coche parado, motor apagado, pantalla encendida y móvil desconectado.
+1. Conecta el USB. No dejes ningún otro puesto.
+2. Ajustes del sistema > HMI+ > Actualizaciones e información.
+3. Buscar actualización en USB.
+4. Debe poner:  Añadidos: radar-alert. Sustituidos: ninguno
+   Si ya tenías una versión anterior del módulo, debe poner al revés:
+   Añadidos: ninguno. Sustituidos: radar-alert
+   Si pone otra cosa o da error, NO instales.
+5. Instalar o actualizar desde USB, y toca otra vez para confirmar.
+6. No quites el USB ni la corriente hasta que reinicie. Si no reinicia solo, usa
+   "Reiniciar unidad de infoentretenimiento".
+
+============================================================
+3. ELEGIR LOS SONIDOS (opcional)
+============================================================
+Se eligen entre los que ya trae el coche. En la carpeta "Elegir sonidos" hay un
+archivo para cada aviso:
+     probar-sonidos.txt    el aviso general
+     probar-tramo.txt      empieza un radar de tramo
+     probar-cerca.txt      segundo aviso, cuando ya estás cerca
+     probar-semaforo.txt   cámara de semáforo
+Los que no elijas suenan como el general. El general, si no lo eliges, es el
+sonido de despedida del coche.
+1. Copia en HMI+/Radar del USB (crea la carpeta) los que quieras cambiar.
+2. Coche parado, al aire libre, y el mosaico en la página Radares.
+3. Conecta el USB. Suena uno cada 7 segundos; el mosaico dice cuál es.
+4. Quita el USB mientras suena el que te guste. Queda guardado.
+   Si no lo quitas hasta que acabe la prueba, no cambia nada.
+5. Si has copiado varios archivos, vuelve a conectar el USB para el siguiente.
+6. Al acabar borra los archivos, o la prueba empezará cada vez que lo pongas.
+
+============================================================
+4. PONER EL MOSAICO
+============================================================
+1. En la pantalla de inicio, mantén pulsado un mosaico para editarlo.
+2. Elige "Monitor HMI". La primera página es la de siempre (CPU, memoria...).
+3. Desliza en ese mosaico para pasar a la segunda página, "Radares". Se queda en
+   la que dejes.
+Durante uno o dos segundos puede verse "Gráfica de señales" antes de cambiar a Radares.
+Si no sale Radares: HMI+ > Pantalla y mosaicos > Páginas de mosaicos
+personalizados, y comprueba que Monitor HMI y Gráfica de señales no estén ocultos.
+
+============================================================
+ACTUALIZAR LOS RADARES SIN REINSTALAR
+============================================================
+1. Copia el archivo nuevo, con el nombre radares.bin, en HMI+/Radar del USB.
+2. Con el coche encendido, conecta el USB. En unos segundos el mosaico dice
+   "Radares actualizados". Ya puedes quitarlo: queda guardado en el coche.
+Si el archivo está mal, lo dice y sigue con los que tenía.
+Desde entonces usa siempre ese archivo, aunque instales otra versión del módulo.
+
+============================================================
+5. COMPROBAR
+============================================================
+1. Reinicia la pantalla, con el coche al aire libre.
+2. El mosaico debe poner "Sin radares cerca". Ya no suena nada al arrancar.
+3. HMI+ > Créditos > Data monitor > Find: escribe  radar
+   Debe poner: funcionando, 24993 puntos, mosaico: OK
+   No cambies nada más en Expert settings.
+
+============================================================
+QUÉ HACE
+============================================================
+- Pita dos veces por radar: a 800 y 300 m, o a 400 y 150 m si el límite es de 60 o
+  menos. En algunos radares el primer aviso llega más cerca.
+- Radares fijos y de tramo de España, Portugal y otros 26 países. No avisa de
+  móviles. Fuera de España y Portugal es menos preciso (ver el apartado siguiente).
+- Cámaras de semáforo en rojo: un solo aviso, a unos 200 m (150 m fuera de España).
+- En los tramos el mosaico enseña la velocidad media y lo que falta. Sin pitar.
+- Textos en el idioma del coche: los 14 idiomas de HMI+; en los demás, inglés.
+- No necesita móvil ni internet.
+- Los datos son del 29/12/2026 y no se actualizan solos (ver arriba).
+
+============================================================
+POR QUÉ VA MEJOR EN ESPAÑA Y PORTUGAL
+============================================================
+España y Portugal: los datos traen dibujada la carretera por la que se llega a casi
+todos los radares. El módulo sabe si vas hacia él, por tu carretera y en tu sentido,
+y cuántos metros faltan. En los tramos calcula tu velocidad media.
+
+Resto de Europa: los datos, de OpenStreetMap, solo traen el punto en el mapa. El
+módulo avisa si te acercas y lo tienes delante. Por eso allí:
+- Puede avisar de radares del sentido contrario o de una carretera paralela.
+- En curvas cerradas puede avisar tarde o no avisar.
+- Los metros son en línea recta, no por la carretera.
+- En los tramos avisa de la cámara, pero no calcula la velocidad media.
+- Muchos radares no tienen límite en los datos: sale "!" en la señal.
+- La distancia de aviso depende de tu velocidad: 800, 600 o 300 m.
+- Hay países muy completos y otros con muy pocos radares.
+En pruebas simuladas, con solo el punto avisó en el 98% de las llegadas a radares.
+No se ha probado en carretera fuera de España.
+
+Países: Albania, Andorra, Austria, Bélgica, Chequia, Croacia, Dinamarca, Eslovaquia,
+Eslovenia, Estonia, Finlandia, Hungría, Irlanda, Islandia, Italia, Letonia, Lituania,
+Luxemburgo, Noruega, Países Bajos, Polonia, Reino Unido, Rumanía, San Marino, Serbia
+y Suecia.
+No están: Alemania y Suiza, donde estos avisos no se permiten; Francia, donde solo se
+puede avisar de zonas y no del punto exacto; ni los países sin datos.
+La ley cambia: compruébala antes de usarlo en cada país.
+
+============================================================
+SI QUIERES QUITARLO O ALGO VA MAL
+============================================================
+A. Con el USB puesto: HMI+ > Actualizaciones e información > Restaurar versión
+   anterior de HMI+, y reinicia. Vuelves a HMI+ sin radares.
+   (Si has instalado el módulo más de una vez, "anterior" es el módulo anterior.)
+B. Si no puedes entrar en HMI+: escribe  rollback  en HMI+/action.txt, mantén
+   pulsado MENU, entra en Software update/versions y lanza el USB.
+C. Si la pantalla no arranca bien: crea en la raíz del USB el archivo
+   HMI_PLUS_RECOVERY.txt con solo  START_FACTORY_HMI  dentro, conéctalo y
+   reinicia. Arranca la pantalla de fábrica. Luego borra ese archivo y haz B.
+Vuelve a poner  install  en action.txt antes de instalar otra vez.
+
+Es orientativo: puede faltar algún radar o estar mal situado. Manda siempre la
+señalización de la carretera.
+
+Datos: atalaya-datos (DGT, SCT, ayuntamientos, ANSR y otros) y (c) colaboradores de
+OpenStreetMap, ODbL 1.0. Mosaico basado en HMI+, Copyright (c) 2026 jilleb:
+https://github.com/jilleb/lg-moi3-hmi-plus  Uso personal y no comercial.

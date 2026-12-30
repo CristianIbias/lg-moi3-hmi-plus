@@ -1,0 +1,1 @@
+Copia este archivo en HMI+/Radar del USB para elegir este sonido. Borralo al acabar.

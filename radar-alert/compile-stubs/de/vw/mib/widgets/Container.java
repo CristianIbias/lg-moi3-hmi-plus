@@ -1,0 +1,2 @@
+package de.vw.mib.widgets;
+public class Container extends AbstractWidget { public Container(){} public de.vw.mib.widgets.models.WidgetModel[] c=new de.vw.mib.widgets.models.WidgetModel[0]; public de.vw.mib.widgets.models.ViewModel view; public de.vw.mib.widgets.models.WidgetModel[] getChildren(){return c;} public void setChildren(de.vw.mib.widgets.models.WidgetModel[] k){c=k;} public de.vw.mib.widgets.models.ViewModel getView(){return view;} }
