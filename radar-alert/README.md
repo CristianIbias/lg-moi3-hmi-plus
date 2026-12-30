@@ -5,7 +5,8 @@ factory navigation position. No phone or internet needed. It does not detect rad
 
 **Note:** the code, tests and this file were written by an AI assistant (Claude) at the request of a HMI+ user.
 
-**Status:** 0.6 was tested in one SEAT (firmware 1989) and warned correctly at two real fixed cameras. Red-light cameras,
+**Status:** 2.0 is installed and working in one SEAT (firmware 1989), after earlier versions were used in the same car. On the
+road, 0.6 warned correctly at two real fixed cameras; detection of fixed cameras has been checked against it in simulation. Red-light cameras,
 separate sounds, translations and countries other than Spain are tested in simulation only.
 
 ## Download
