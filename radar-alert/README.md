@@ -8,6 +8,12 @@ factory navigation position. No phone or internet needed. It does not detect rad
 **Status:** 0.6 was tested in one SEAT (firmware 1989) and warned correctly at two real fixed cameras. Red-light cameras,
 separate sounds, translations and countries other than Spain are tested in simulation only.
 
+## Download
+
+[download/radar-alert-2.0.zip](download/radar-alert-2.0.zip): the built module, with instructions in English and Spanish. It is a separate add-on:
+copy `radar-alert.jar` to `HMI+/modules` of the official HMI+ 1.3 USB package. Unofficial, use at your own risk. Please do not report its
+problems to HMI+.
+
 ## How it works
 
 - `moi3.radar.Position`: reads `NavigationBaseServiceAPI.CarPosition` latitude, longitude and heading.
