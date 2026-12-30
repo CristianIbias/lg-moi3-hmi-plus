@@ -2,7 +2,7 @@ package moi3.radar;
 
 /** Entrada del modulo: HMI+ llama a tick() una vez por segundo en el hilo de la interfaz. */
 public final class RadarModule {
-    static final String VERSION = "2.0";
+    static final String VERSION = "2.1";
     private static volatile RadarEngine engine;
     private static volatile String dataState = "cargando";
     private static boolean loading;

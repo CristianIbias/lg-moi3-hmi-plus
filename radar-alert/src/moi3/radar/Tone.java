@@ -23,6 +23,8 @@ public final class Tone {
         RsiPromise<Connection> alert();
     }
 
+    /** Aviso general de serie: un sonido del propio coche. Si no lo tiene, suena el de despedida. */
+    static final String DEFAULT = "Dynamic Function Blocking";
     /** Sonidos que el coche ya tiene, por nombre. Se piden solo si hacen falta. */
     static final java.util.Map<String, Wavefile> files = new java.util.concurrent.ConcurrentSkipListMap<>();
     static volatile boolean listed;
@@ -81,7 +83,7 @@ public final class Tone {
         busy = true; busyAt = now; last = "sonando";
         try {
             connect();
-            Wavefile own = key.isEmpty() ? null : files.get(key);
+            Wavefile own = key.isEmpty() ? null : find(key);
             if (own == null && !key.isEmpty() && !fallback) { finish("falta el archivo de sonido"); return; }
             wave.getWaveplayerHmi().thenAccept(player -> {
                 if (expired(now)) { finish("caducado"); return; }
@@ -106,6 +108,14 @@ public final class Tone {
                 }).onError(e -> finish("sin archivo: " + e));
             }).onError(e -> finish("sin reproductor: " + e));
         } catch (Exception | LinkageError failure) { finish("no disponible: " + failure); }
+    }
+    /** Por nombre exacto o, si no, sin carpeta ni extension: asi se busca el sonido de serie. */
+    private static Wavefile find(String key) {
+        Wavefile exact = files.get(key);
+        if (exact != null || !key.equals(DEFAULT)) return exact;
+        for (java.util.Map.Entry<String, Wavefile> e : files.entrySet())
+            if (e.getKey().substring(e.getKey().lastIndexOf('/') + 1).replaceAll("(?i)\\.wav$", "").equalsIgnoreCase(DEFAULT)) return e.getValue();
+        return null;
     }
     private static boolean expired(long since) { return System.nanoTime() - since > 2500000000L; }
     private static void finish(String result) {

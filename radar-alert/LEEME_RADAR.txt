@@ -1,4 +1,4 @@
-﻿RADARES PARA HMI+ 1.3  -  versión 2.0
+﻿RADARES PARA HMI+ 1.3  -  versión 2.1
 Solo para SEAT/CUPRA con LG MOI3, HMI H42.325.153, firmware 1988 o 1989.
 Probado en un SEAT con firmware 1989. Lo usas bajo tu responsabilidad.
 
@@ -34,8 +34,10 @@ archivo para cada aviso:
      probar-tramo.txt      empieza un radar de tramo
      probar-cerca.txt      segundo aviso, cuando ya estás cerca
      probar-semaforo.txt   cámara de semáforo
-Los que no elijas suenan como el general. El general, si no lo eliges, es el
-sonido de despedida del coche.
+El módulo ya trae un sonido por defecto para todos los avisos: "Dynamic Function
+Blocking", que es del propio coche. Si tu coche no lo tiene, suena el de despedida.
+No hace falta elegir nada, solo si quieres otro. Los avisos que no elijas suenan
+como el general.
 1. Copia en HMI+/Radar del USB (crea la carpeta) los que quieras cambiar.
 2. Coche parado, al aire libre, y el mosaico en la página Radares.
 3. Conecta el USB. Suena uno cada 7 segundos; el mosaico dice cuál es.

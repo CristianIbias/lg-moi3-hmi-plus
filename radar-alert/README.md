@@ -1,25 +1,28 @@
-# radar-alert 2.0: speed camera warnings for HMI+ 1.3
+# radar-alert 2.1: speed camera warnings for HMI+ 1.3
 
 Add-on module (`Moi3-Module-Api: 1`) for H42.325.153. It warns about published fixed, average-speed and red-light cameras using the
 factory navigation position. No phone or internet needed. It does not detect radar signals.
 
 **Note:** the code, tests and this file were written by an AI assistant (Claude) at the request of a HMI+ user.
 
-**Status:** 2.0 is installed and working in one SEAT (firmware 1989), after earlier versions were used in the same car. On the
+**Status:** 2.1 only changes the default sound and has not been installed in a car yet. 2.0 is installed and working in one SEAT (firmware 1989), after earlier versions were used in the same car. On the
 road, 0.6 warned correctly at two real fixed cameras, and the user reports that red-light camera warnings work too. Separate sounds
 per warning, translations and countries other than Spain are tested in simulation only.
 
 ## Download
 
-[download/radar-alert-2.0.zip](download/radar-alert-2.0.zip): the built module, with instructions in English and Spanish. It is a separate add-on:
+[download/radar-alert-2.1.zip](download/radar-alert-2.1.zip): the built module, with instructions in English and Spanish. It is a separate add-on:
 copy `radar-alert.jar` to `HMI+/modules` of the official HMI+ 1.3 USB package. Unofficial, use at your own risk. Please do not report its
-problems to HMI+.
+problems to HMI+. It plays a default sound from the first start, so choosing one is optional.
+
+The previous version, `radar-alert-2.0.zip`, stays in the same folder. The only difference is the default sound: 2.0 uses the goodbye sound.
 
 ## How it works
 
 - `moi3.radar.Position`: reads `NavigationBaseServiceAPI.CarPosition` latitude, longitude and heading.
 - `moi3.radar.RadarEngine`: matches the car to approach polylines and tracks average speed in sections. No factory types.
-- `moi3.radar.Tone`: plays a factory wavefile through the same route as `SoundModule`. Falls back to the goodbye file.
+- `moi3.radar.Tone`: plays a factory wavefile through the same route as `SoundModule`. The default is the car's own
+  "Dynamic Function Blocking" sound for all warnings. If the car does not have it, or it fails, the goodbye file plays. A sound chosen by the user is kept.
 - `moi3.radar.Usb` / `Audition`: read `HMI+/Radar` on USB for new camera data (`radares.bin`) and for choosing sounds while
   parked. Choices are kept in `/vw/moi3-hmi-trial/radar`.
 - `moi3.performance.RadarTile` / `RadarScene`: draw a second page in the HMI Monitor tile with `ThemeScene`, `ThemeCanvas` and `ThemeFit`,

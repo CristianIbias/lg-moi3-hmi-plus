@@ -1,4 +1,4 @@
-SPEED CAMERAS FOR HMI+ 1.3  -  version 2.0
+SPEED CAMERAS FOR HMI+ 1.3  -  version 2.1
 For SEAT/CUPRA with LG MOI3, HMI H42.325.153, firmware 1988 or 1989.
 Tested in one SEAT with firmware 1989. Use at your own risk.
 
@@ -47,6 +47,9 @@ Choose the "HMI Monitor" tile on the home screen and swipe to its second page.
 HMI Monitor and Signal Scope must not be hidden in the HMI+ tile page settings.
 
 CHOOSE THE SOUNDS (optional)
+All warnings already come with a default sound: "Dynamic Function Blocking", one of
+the car's own sounds. If your car does not have it, the goodbye sound is used. You
+only need these steps if you want a different one.
 Copy one or more files from "Elegir sonidos" to HMI+/Radar on the USB:
   probar-sonidos.txt = main warning     probar-tramo.txt = average zone
   probar-cerca.txt = second warning     probar-semaforo.txt = red light

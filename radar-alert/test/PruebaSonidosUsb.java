@@ -39,6 +39,13 @@ public class PruebaSonidosUsb {
   until(()->Usb.sounds()[3].equals("c.wav")); ok("Se guardan los cuatro "+Arrays.toString(Usb.sounds()), Arrays.equals(Usb.sounds(),new String[]{"a.wav","a.wav","b.wav","c.wav"}));
   for(Thread h:Thread.getAllStackTraces().keySet()) if(h.getName().equals("Radar-ajustes")) h.join();
   Files.write(home.resolve("ajustes.properties"),"sonido=Dynamic Function Blocking\n".getBytes()); ok("Respeta el sonido elegido con la 0.6", Usb.sounds()[0].equals("Dynamic Function Blocking"));
+  // --- sonido de serie
+  Files.delete(home.resolve("ajustes.properties")); ok("Sin elegir nada, el de serie", Arrays.equals(Usb.sounds(),new String[]{Tone.DEFAULT,"","",""}));
+  Alert[] todos={al(Alert.Kind.FIXED,Alert.Sound.NOTICE),al(Alert.Kind.SECTION_AHEAD,Alert.Sound.NOTICE),al(Alert.Kind.FIXED,Alert.Sound.NEAR),al(Alert.Kind.RED_LIGHT,Alert.Sound.NOTICE)};
+  for(String z:new String[]{Tone.DEFAULT,Tone.DEFAULT+".wav","/x/dynamic function blocking.WAV"}){ reset(); Tone.use(Usb.sounds()); Tone.files.put("a.wav",w("a.wav")); Tone.files.put(z,w(z)); for(Alert x:todos) Tone.play(x); ok("Suena el de serie en los cuatro avisos: "+z, played.equals(Arrays.asList(z,z,z,z))); }
+  reset(); Tone.use(Usb.sounds()); Tone.files.put("a.wav",w("a.wav")); Tone.play(todos[0]); ok("Si el coche no lo tiene, despedida", played.equals(Arrays.asList("GOODBYE")));
+  reset(); Tone.use(new String[]{"","","",""}); Usb.saveSounds(); ok("Quien elige la despedida la conserva", Usb.sounds()[0].equals("")); played.clear(); Tone.play(todos[0]); ok("... y suena", played.equals(Arrays.asList("GOODBYE")));
+  Files.write(home.resolve("ajustes.properties"),"sonido=a.wav\n".getBytes()); reset(); Tone.use(Usb.sounds()); Tone.files.put("a.wav",w("a.wav")); Tone.files.put(Tone.DEFAULT,w(Tone.DEFAULT)); Tone.play(todos[0]); ok("Quien eligio otro lo conserva", played.equals(Arrays.asList("a.wav")));
   // --- datos
   ok("Sin datos importados usa los del modulo", Usb.stored()==null);
   Files.createDirectories(dir); Files.createDirectories(root.resolve("proc")); Files.write(root.resolve("proc/mounts"),"/dev/sda /tmp/USB/PORT1/PART1 vfat rw 0 0\n".getBytes()); Usb.start();

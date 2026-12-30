@@ -36,21 +36,21 @@ final class Usb {
         try { return parse(read(file)); }
         catch (Exception | OutOfMemoryError bad) { System.err.println("[RADAR] Radares guardados no validos: " + bad); return null; }
     }
-    /** Un sonido por aviso, en el orden de KINDS. Vacio = sin elegir. */
+    /** Un sonido por aviso, en el orden de KINDS. Si el general no se ha elegido, el de serie. En los demas, vacio = sin elegir. */
     static String[] sounds() {
         Properties p = new Properties();
         Path file = HOME.resolve("ajustes.properties");
         if (Files.isRegularFile(file)) try (InputStream in = Files.newInputStream(file)) { p.load(in); }
         catch (IOException | IllegalArgumentException bad) { p.clear(); }
         String[] keys = new String[KINDS.length];
-        for (int k = 0; k < keys.length; k++) keys[k] = p.getProperty(name(k), "");
+        for (int k = 0; k < keys.length; k++) keys[k] = p.getProperty(name(k), k == 0 ? Tone.DEFAULT : "");
         return keys;
     }
     private static String name(int kind) { return kind == 0 ? "sonido" : "sonido." + KINDS[kind]; }
     static synchronized boolean saveSounds() {
         String[] keys = Tone.all();       // se lee aqui dentro: dos guardados seguidos no se pisan
         Properties p = new Properties();
-        for (int k = 0; k < keys.length; k++) if (!keys[k].isEmpty()) p.setProperty(name(k), keys[k]);
+        for (int k = 0; k < keys.length; k++) if (k == 0 || !keys[k].isEmpty()) p.setProperty(name(k), keys[k]);   // general vacio = despedida, elegida a proposito
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try { p.store(out, "Radares para HMI+"); store("ajustes.properties", out.toByteArray()); return true; }
         catch (IOException failure) { System.err.println("[RADAR] No se pudo guardar el sonido: " + failure); return false; }
