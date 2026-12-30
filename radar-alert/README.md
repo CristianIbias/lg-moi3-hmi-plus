@@ -22,7 +22,7 @@ The previous version, `radar-alert-2.0.zip`, stays in the same folder. The only 
 - `moi3.radar.Position`: reads `NavigationBaseServiceAPI.CarPosition` latitude, longitude and heading.
 - `moi3.radar.RadarEngine`: matches the car to approach polylines and tracks average speed in sections. No factory types.
 - `moi3.radar.Tone`: plays a factory wavefile through the same route as `SoundModule`. The default is the car's own
-  "Dynamic Function Blocking" sound for all warnings. If the car does not have it, or it fails, the goodbye file plays. A sound chosen by the user is kept.
+  "Dynamic Function Blocking" sound for all warnings. If the car does not have it, or it fails, the goodbye file plays.
 - `moi3.radar.Usb` / `Audition`: read `HMI+/Radar` on USB for new camera data (`radares.bin`) and for choosing sounds while
   parked. Choices are kept in `/vw/moi3-hmi-trial/radar`.
 - `moi3.performance.RadarTile` / `RadarScene`: draw a second page in the HMI Monitor tile with `ThemeScene`, `ThemeCanvas` and `ThemeFit`,
