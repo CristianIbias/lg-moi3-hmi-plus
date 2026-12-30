@@ -1,7 +1,7 @@
 package moi3.radar;
 import de.vw.mib.asl.internal.sound.rsi.*; import de.vw.mib.asl.internal.sound.rsi.resource.*; import de.vw.mib.asl.internal.sound.utils.ServiceHelper; import de.vw.mib.rsi.*;
 import java.lang.reflect.Proxy; import java.nio.file.*; import java.util.*; import java.util.function.*; import java.util.stream.*;
-public class Prueba06 {
+public class PruebaSonidosUsb {
  static List<String> played=new ArrayList<>(); static Set<String> bad=new HashSet<>(); static boolean listFails; static int busy; static int failures;
  static void ok(String n,boolean b){ System.out.println((b?"OK    ":"FALLO ")+n); if(!b)failures++; }
  static <T> RsiPromise<T> done(T v){ return new RsiPromise<T>(){ public RsiPromise<Void> thenAccept(Consumer<? super T> c){c.accept(v);return done(null);} public RsiPromise<T> onError(Consumer<Exception> c){return this;} }; }
@@ -42,7 +42,7 @@ public class Prueba06 {
   // --- datos
   ok("Sin datos importados usa los del modulo", Usb.stored()==null);
   Files.createDirectories(dir); Files.createDirectories(root.resolve("proc")); Files.write(root.resolve("proc/mounts"),"/dev/sda /tmp/USB/PORT1/PART1 vfat rw 0 0\n".getBytes()); Usb.start();
-  until(()->!Usb.state.equals("no")); ok("Detecta un USB sin particion: "+Usb.state, Usb.state.contains("SIN PARTICION")&&Usb.state.contains("sin goodbye"));
+  until(()->!Usb.state.equals("no")); ok("Detecta el USB: "+Usb.state, Usb.state.equals("HMI+ visto"));
   Files.write(dir.resolve("radares.bin"),Arrays.copyOf(real,real.length/2)); until(()->!Usb.news.isEmpty()); ok("Archivo cortado: "+Usb.news, Usb.news.contains("no válido")&&Usb.stored()==null&&Usb.fresh==null); Usb.news="";
   Files.write(dir.resolve("radares.bin"),new byte[0]); until(()->!Usb.news.isEmpty()); ok("Archivo vacio rechazado", Usb.news.contains("no válido")); Usb.news="";
   Files.write(dir.resolve("radares.bin"),real); until(()->!Usb.news.isEmpty()); ok("Archivo bueno: "+Usb.news, Usb.fresh!=null&&Usb.fresh.size()==24993&&Usb.stored().size()==24993); Usb.news="";

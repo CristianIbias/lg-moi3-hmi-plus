@@ -1,4 +1,4 @@
-# radar-alert 1.8: speed camera warnings for HMI+ 1.3
+# radar-alert 2.0: speed camera warnings for HMI+ 1.3
 
 Add-on module (`Moi3-Module-Api: 1`) for H42.325.153. It warns about published fixed, average-speed and red-light cameras using the
 factory navigation position. No phone or internet needed. It does not detect radar signals.
@@ -13,8 +13,6 @@ separate sounds, translations and countries other than Spain are tested in simul
 - `moi3.radar.Position`: reads `NavigationBaseServiceAPI.CarPosition` latitude, longitude and heading.
 - `moi3.radar.RadarEngine`: matches the car to approach polylines and tracks average speed in sections. No factory types.
 - `moi3.radar.Tone`: plays a factory wavefile through the same route as `SoundModule`. Falls back to the goodbye file.
-- `moi3.radar.Voice`: experimental, off by default. Tries the RSI `tts` service after the tone. In the test car the service
-  answers but has not spoken yet. It only turns on if a parked test (`HMI+/Radar/probar-voz.txt`) sees the player playing.
 - `moi3.radar.Usb` / `Audition`: read `HMI+/Radar` on USB for new camera data (`radares.bin`) and for choosing sounds while
   parked. Choices are kept in `/vw/moi3-hmi-trial/radar`.
 - `moi3.performance.RadarTile` / `RadarScene`: draw a second page in the HMI Monitor tile with `ThemeScene`, `ThemeCanvas` and `ThemeFit`,
@@ -29,6 +27,12 @@ No supplier classes are overridden and no HMI+ files are changed.
 1. A tile family of its own, instead of a second page in HMI Monitor.
 2. A warning in the digital cockpit.
 3. Switching it off automatically where such warnings are illegal while driving (for example Germany and Switzerland).
+
+## What did not work
+
+Spoken warnings were tried in one car and removed. The RSI `tts` service accepts a prompt but never reached "playing". `playTone` also accepts
+a path to our own WAV, but nothing is heard: only wavefiles registered in the factory waveplayer play. More replaceable sound slots in
+HMI+, besides welcome and goodbye, would make spoken warnings possible.
 
 ## Build
 

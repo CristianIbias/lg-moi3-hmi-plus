@@ -1,4 +1,4 @@
-SPEED CAMERAS FOR HMI+ 1.3  -  version 1.8
+SPEED CAMERAS FOR HMI+ 1.3  -  version 2.0
 For SEAT/CUPRA with LG MOI3, HMI H42.325.153, firmware 1988 or 1989.
 Tested in one SEAT with firmware 1989. Use at your own risk.
 

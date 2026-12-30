@@ -2,7 +2,7 @@ package moi3.radar;
 
 /** Entrada del modulo: HMI+ llama a tick() una vez por segundo en el hilo de la interfaz. */
 public final class RadarModule {
-    static final String VERSION = "1.8";
+    static final String VERSION = "2.0";
     private static volatile RadarEngine engine;
     private static volatile String dataState = "cargando";
     private static boolean loading;
@@ -67,14 +67,12 @@ public final class RadarModule {
             Alert alert = active.update(fix.lat, fix.lon, fix.heading, speed, now);
             current = alert;
             if (alert.kind != Alert.Kind.NONE) lastAlert = alert.toString();
-            if (alert.sound != Alert.Sound.NONE) { alerts++; Tone.play(alert); Voice.say(alert, now); }
+            if (alert.sound != Alert.Sound.NONE) { alerts++; Tone.play(alert); }
         }
         // Parado: posicion conocida que no cambia, o que apenas se mueve.
         boolean stopped = now - lastFixAt > 4000 || speed < 4;
-        String test = Voice.test(now, stopped);
-        if (test == null) test = Audition.tick(now, stopped);
+        String test = Audition.tick(now, stopped);
         if (test != null) say(test, now);
-        Voice.tick(now);
         tile(Text.of("none"));
         publish(now, "funcionando");
     }
@@ -101,7 +99,7 @@ public final class RadarModule {
     private static void publish(long now, String state) {
         Monitor.show(state + " | " + dataState + " | posiciones " + fixes + ", pausa max " + longestGap + " ms | "
             + Math.round(speed) + " km/h | avisos " + alerts + ", ultimo: " + lastAlert + " | sonido: " + Tone.last + (Tone.custom() ? " " + java.util.Arrays.toString(Tone.all()) : "")
-            + " | voz: " + (Voice.channel.isEmpty() ? "no" : Voice.channel + " " + Voice.state) + " | USB: " + Usb.state
+            + " | USB: " + Usb.state
             + " | mosaico: " + (tileError == null ? tileState() : tileError)
             + (lastError.isEmpty() ? "" : " | error: " + lastError));
     }

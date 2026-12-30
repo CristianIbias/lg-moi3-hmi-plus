@@ -22,29 +22,6 @@ final class Monitor {
         }
     }
 
-    /** Resultado de la prueba de voz, en filas "Radar voz", por si no se puede escribir en el USB. */
-    @SuppressWarnings("unchecked")
-    static void rows(List<String> lines) {
-        if (book == null) return;
-        try {
-            Object catalog = field(Class.forName("moi3.datamonitor.DataMonitor"), "catalog", null);
-            Constructor<?> entry = Class.forName("moi3.datamonitor.Catalog$Entry").getDeclaredConstructor(String[].class);
-            entry.setAccessible(true);
-            List<Object> all = (List<Object>)field(catalog.getClass(), "entries", catalog);
-            Method define = book.getClass().getMethod("define", String.class, String.class, String.class);
-            for (int i = 0; i < lines.size(); i++) {
-                String number = String.format("%03d", i + 1), id = "HMI+|moi3.radar|voz" + number;
-                if (rows < i + 1) {
-                    define.invoke(book, id, "Radar voz " + number, "HMI+.radar.voz");
-                    all.add(i + 1, entry.newInstance((Object)new String[]{id, "HMI+", "radar", "moi3.radar", "voz", "Radar voz " + number, "String", "radar-alert", "0", "0"}));
-                    rows = i + 1;
-                }
-                observe.invoke(book, id, lines.get(i), "", true, true, "Prueba de voz", System.nanoTime() / 1000000);
-            }
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError changed) { System.err.println("[RADAR] Sin filas de voz: " + changed); }
-    }
-    private static int rows;
-
     @SuppressWarnings("unchecked")
     private static boolean attach() throws ReflectiveOperationException {
         Class<?> monitor = Class.forName("moi3.datamonitor.DataMonitor");
