@@ -1,0 +1,1 @@
+package de.vw.mib.rsi.framework.lowlevel; public interface RsiAccess { de.vw.mib.rsi.RsiSubscription<RsiResource> subscribeToResource(String service, String resource, RsiParams p); de.vw.mib.rsi.RsiPromise<RsiResource> readResource(String service, String resource, RsiParams p); }

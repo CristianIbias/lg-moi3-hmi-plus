@@ -1,0 +1,1 @@
+package de.vw.mib.rsi; public interface RsiSubscription<T> { RsiSubscription<T> thenAccept(java.util.function.Consumer<? super T> c); RsiSubscription<T> onError(java.util.function.Consumer<Exception> c); RsiPromise<Void> unsubscribe(); }

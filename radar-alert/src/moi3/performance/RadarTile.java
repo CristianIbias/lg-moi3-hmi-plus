@@ -49,9 +49,18 @@ public final class RadarTile {
     private String shown = "";
 
     public static String state() { return state; }
+    /** Hay una pagina Radares dibujada y a la vista. */
+    public static boolean visible() {
+        if (pause > 0) return false;
+        for (RadarTile panel : panels.values())
+            if (panel.failures == 0 && panel.item.painted >= 0 && PerformancePage.hierarchyVisible(panel.item)) return true;
+        return false;
+    }
 
     /** Nunca lanza: si algo falla, la pagina deja de dibujarse y el pitido sigue funcionando. */
-    public static void show(Alert alert, String idle, String date) {
+    public static void show(Alert alert, String idle, String date) { show(alert, idle, date, -1, 0, ""); }
+    /** speed < 0: sin velocidad, se dibuja la carretera. limit 0: sin senal. */
+    public static void show(Alert alert, String idle, String date, int speed, int limit, String unit) {
         if (pause > 0) { pause--; return; }
         try {
             if (!pageAdded) { addPage(); pageAdded = true; }
@@ -67,7 +76,7 @@ public final class RadarTile {
                     try { panel = new RadarTile(item); panels.put(item, panel); panel.attach(); }
                     catch (Exception | LinkageError failure) { panels.remove(item); giveUp(item, panel, failure); continue; }
                 }
-                try { panel.refresh(alert, idle, date); panel.failures = 0; ready++; }
+                try { panel.refresh(alert, idle, date, speed, limit, unit); panel.failures = 0; ready++; }
                 catch (Exception | LinkageError failure) {
                     panel.shown = "";
                     if (++panel.failures == 1) System.err.println("[RADAR] Mosaico: se reintenta tras " + failure);
@@ -160,16 +169,16 @@ public final class RadarTile {
         }
     }
 
-    private void refresh(Alert alert, String idle, String date) {
+    private void refresh(Alert alert, String idle, String date, int speed, int limit, String unit) {
         if (ui.failed()) throw new IllegalStateException("lienzo no disponible");
         for (WidgetModel widget : classic) if (widget.is_visible()) widget.set_visible(false);
         String title = Text.of("title");
         if (item.title != null && !title.equals(item.title.get_text())) item.title.set_text(title);
         int w = item.get_width() > 0 ? item.get_width() : item.themeWidth, h = item.get_height() > 0 ? item.get_height() : ThemeFit.DESIGN_HEIGHT;
         int top = item.title == null ? 0 : DialLayout.topBelowTitle(item.title.get_y(), item.title.get_height(), item.title.get_lineSpacing());
-        String key = RadarScene.key(alert, idle, date) + "|" + w + "|" + h + "|" + top + "|" + item.pageDots;
+        String key = RadarScene.key(alert, idle, date, speed, limit, unit) + "|" + w + "|" + h + "|" + top + "|" + item.pageDots;
         if (key.equals(shown)) return;
-        RadarScene.build(scene, alert, idle, date, w);
+        RadarScene.build(scene, alert, idle, date, speed, limit, unit, w);
         ThemeFit.compute(w, h, top, item.themeDisplay, false, ThemeData.MONITOR, item.pageDots, fit);
         scene.transform(fit[0], fit[1], fit[2], fit[3]);
         if (!scene.finite() || !scene.within(w, h, 40f) || scene.labelCount > LABELS) throw new IllegalStateException("dibujo fuera del mosaico");

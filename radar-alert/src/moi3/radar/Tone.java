@@ -24,7 +24,7 @@ public final class Tone {
     }
 
     /** Aviso general de serie: un sonido del propio coche. Si no lo tiene, suena el de despedida. */
-    static final String DEFAULT = "Dynamic Function Blocking";
+    static final String DEFAULT = "Dynamic Function Blocking co-driver switch back";
     /** Sonidos que el coche ya tiene, por nombre. Se piden solo si hacen falta. */
     static final java.util.Map<String, Wavefile> files = new java.util.concurrent.ConcurrentSkipListMap<>();
     static volatile boolean listed;
@@ -114,7 +114,7 @@ public final class Tone {
         Wavefile exact = files.get(key);
         if (exact != null || !key.equals(DEFAULT)) return exact;
         for (java.util.Map.Entry<String, Wavefile> e : files.entrySet())
-            if (e.getKey().substring(e.getKey().lastIndexOf('/') + 1).replaceAll("(?i)\\.wav$", "").equalsIgnoreCase(DEFAULT)) return e.getValue();
+            if (e.getKey().substring(e.getKey().lastIndexOf('/') + 1).replaceAll("(?i)\\.wav$", "").replaceAll("\\s+", " ").equalsIgnoreCase(DEFAULT)) return e.getValue();
         return null;
     }
     private static boolean expired(long since) { return System.nanoTime() - since > 2500000000L; }

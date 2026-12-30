@@ -1,4 +1,4 @@
-SPEED CAMERAS FOR HMI+ 1.3  -  version 2.1
+SPEED CAMERAS FOR HMI+ 1.3  -  version 2.6
 For SEAT/CUPRA with LG MOI3, HMI H42.325.153, firmware 1988 or 1989.
 Tested in one SEAT with firmware 1989. Use at your own risk.
 
@@ -7,6 +7,10 @@ WHAT IT DOES
   red-light cameras in Spain, Portugal and 26 more countries. No mobile cameras.
 - Up to two sounds per speed camera, one per red-light camera.
 - Uses the car language (the 14 languages of HMI+, otherwise English).
+- With no camera nearby, the page shows your speed and, if your car provides it, the
+  speed limit of the road. The limit can be wrong: road signs always come first.
+- During a warning it shows the camera limit and your speed. Inside an average speed
+  zone it shows your average instead.
 - No phone or internet needed.
 
 WHY IT WORKS BETTER IN SPAIN AND PORTUGAL
@@ -47,8 +51,9 @@ Choose the "HMI Monitor" tile on the home screen and swipe to its second page.
 HMI Monitor and Signal Scope must not be hidden in the HMI+ tile page settings.
 
 CHOOSE THE SOUNDS (optional)
-All warnings already come with a default sound: "Dynamic Function Blocking", one of
-the car's own sounds. If your car does not have it, the goodbye sound is used. You
+All warnings already come with a default sound, one of the car's own:
+"Dynamic Function Blocking co-driver switch back".
+If your car does not have it, the goodbye sound is used. You
 only need these steps if you want a different one.
 Copy one or more files from "Elegir sonidos" to HMI+/Radar on the USB:
   probar-sonidos.txt = main warning     probar-tramo.txt = average zone

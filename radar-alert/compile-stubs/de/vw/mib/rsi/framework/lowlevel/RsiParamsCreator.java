@@ -1,0 +1,1 @@
+package de.vw.mib.rsi.framework.lowlevel; public class RsiParamsCreator { public RsiParamsCreator setLimit(int n) { return this; } public RsiParamsCreator setCallId(int id) { return this; } public RsiParams create() { return new RsiParams(); } }

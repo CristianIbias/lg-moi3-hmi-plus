@@ -1,0 +1,1 @@
+package moi3.datamonitor; import java.util.*; public final class TileFeed { public static Map<String,String> now = new HashMap<>(); public static int asked; public static void request(String who, String[] ids) { asked++; } public static Map<String,String> snapshot() { return now; } public static Map<String,String> observedSnapshot() { return now; } }
