@@ -16,7 +16,6 @@ warning, average speed zones, translations and countries other than Spain are te
 copy `radar-alert.jar` to `HMI+/modules` of the official HMI+ 1.3 USB package. Unofficial, use at your own risk. Please do not report its
 problems to HMI+. It plays a default sound from the first start, so choosing one is optional.
 
-The previous version, `radar-alert-2.0.zip`, stays in the same folder. It uses the goodbye sound by default and has no speed or road limit on the page.
 
 ## How it works
 
