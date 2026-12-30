@@ -70,7 +70,7 @@ REMOVE
 had before, which may be an older version of this module.
 
 This is only an aid: cameras may be missing or misplaced. Always follow the road
-signs. Code written by an AI (Claude) for a HMI+ user.
+signs. Code written with AI assistance (Claude).
 Data: atalaya-datos (DGT, SCT, local councils, ANSR and others) and
 (c) OpenStreetMap contributors, ODbL 1.0. Tile based on HMI+,
 Copyright (c) 2026 jilleb: https://github.com/jilleb/lg-moi3-hmi-plus

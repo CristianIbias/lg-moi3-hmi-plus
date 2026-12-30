@@ -3,7 +3,7 @@
 Add-on module (`Moi3-Module-Api: 1`) for H42.325.153. It warns about published fixed, average-speed and red-light cameras using the
 factory navigation position. No phone or internet needed. It does not detect radar signals.
 
-**Note:** the code, tests and this file were written by an AI assistant (Claude) at the request of a HMI+ user.
+Código escrito con asistencia de IA (Claude).
 
 **Status:** 2.5 runs in one SEAT (firmware 1989). On the road it warned correctly at a real fixed camera, with the speed and the road
 limit on the page; earlier versions did so at two more, and the user reports that red-light camera warnings work too. 2.6 cleans up the
