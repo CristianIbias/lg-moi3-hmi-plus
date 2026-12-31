@@ -5,10 +5,10 @@ factory navigation position. No phone or internet needed. It does not detect rad
 
 Código escrito con asistencia de IA (Claude).
 
-**Status:** 2.5 runs in one SEAT (firmware 1989). On the road it warned correctly at a real fixed camera, with the speed and the road
-limit on the page; earlier versions did so at two more, and the user reports that red-light camera warnings work too. 2.6 cleans up the
-code and keeps a warning on screen if the camera is lost for a moment; it has not been installed in a car yet. Separate sounds per
-warning, average speed zones, translations and countries other than Spain are tested in simulation only.
+**Status:** 2.6 is installed and tested in one SEAT (firmware 1989). Earlier versions warned correctly on the road at real fixed
+cameras, with the speed and the road limit on the page, and the user reports that red-light camera warnings work too. 2.6 cleans up the
+code and keeps a warning on screen if the camera is lost for a moment. Separate sounds per warning, average speed zones, translations
+and countries other than Spain are tested in simulation only.
 
 ## Download
 
